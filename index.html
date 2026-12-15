@@ -1,0 +1,3503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RANI &mdash; Committed To Superior Quality | Melamine &amp; Plastic Tableware</title>
+    <!-- Google Fonts for Editorial Elegance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== CSS RESET & VARIABLES ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 
+           UI/UX 60-30-10 Color System:
+           - 60% Dominant: Pure White (#FFFFFF) & Soft Warm Backgrounds (#FBFBFD, #F6F4F0)
+           - 30% Structural: Deep Charcoal/Graphite (#111315, #1D2125, #2B3037)
+           - 10% Brand Accent: Rani Red (#E31E24), Rani Blue (#1DA1F2 / #2680EB), Gold (#D4AF37)
+        */
+        :root {
+            --bg-main: #FFFFFF;
+            --bg-subtle: #F8F9FA;
+            --bg-cream: #FAF7F2;
+            --bg-card: #FFFFFF;
+            
+            --dark-900: #111315;
+            --dark-800: #1D2125;
+            --dark-700: #2B3037;
+            --text-main: #1D2125;
+            --text-muted: #64748B;
+            --border-light: #E2E8F0;
+            
+            --rani-red: #E31E24;
+            --rani-red-dark: #BA1217;
+            --rani-red-light: #FFF1F1;
+            --rani-red-glow: rgba(227, 30, 36, 0.25);
+            
+            --rani-blue: #2388D9;
+            --rani-blue-light: #EFF6FC;
+            --rani-gold: #C59A45;
+            
+            --shadow-xs: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-md: 0 12px 32px rgba(17,19,21,0.08);
+            --shadow-lg: 0 20px 48px rgba(17,19,21,0.12);
+            --shadow-3d: 0 28px 60px -15px rgba(0,0,0,0.3);
+            
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-subtle); }
+        ::-webkit-scrollbar-thumb { background: var(--rani-red); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--rani-red-dark); }
+
+        /* ===== CONTAINER & GRID ===== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .section-py {
+            padding: 96px 0;
+        }
+        @media (max-width: 768px) {
+            .section-py { padding: 64px 0; }
+        }
+
+        /* ===== PRELOADER ===== */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--dark-900);
+            z-index: 100000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .preloader-emblem {
+            width: 72px;
+            height: 72px;
+            margin-bottom: 24px;
+            position: relative;
+            animation: pulseCrown 1.5s infinite ease-in-out;
+        }
+        @keyframes pulseCrown {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(227,30,36,0.3)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 25px rgba(227,30,36,0.8)); }
+        }
+        .preloader-brand {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 8px;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+        .preloader-brand span { color: var(--rani-red); }
+        .preloader-line {
+            width: 120px;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+        .preloader-bar {
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--rani-red), var(--rani-blue));
+            animation: preloaderSlide 1.2s infinite ease-in-out;
+        }
+        @keyframes preloaderSlide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(300%); }
+        }
+
+        /* ===== CURSOR GLOW EFFECT ===== */
+        .cursor-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(227,30,36,0.06) 0%, rgba(35,136,217,0.03) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.08s ease-out;
+            display: none;
+        }
+        @media (hover: hover) { .cursor-glow { display: block; } }
+
+        /* ===== TOP ANNOUNCEMENT BAR ===== */
+        .announcement-bar {
+            background: var(--dark-900);
+            color: rgba(255,255,255,0.85);
+            font-size: 0.8rem;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            position: relative;
+            z-index: 100;
+        }
+        .announcement-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .announcement-left, .announcement-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .announcement-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .announcement-item a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .announcement-item a:hover { color: var(--rani-red); }
+        .announcement-badge {
+            background: var(--rani-red);
+            color: #FFFFFF;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            transition: var(--transition-smooth);
+        }
+        .navbar.scrolled {
+            box-shadow: var(--shadow-sm);
+            background: rgba(255, 255, 255, 0.98);
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            padding-bottom: 14px;
+        }
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform var(--transition-smooth);
+        }
+        .brand-logo img {
+            height: 52px;
+            width: auto;
+            object-fit: contain;
+        }
+        .brand-logo:hover {
+            transform: scale(1.02);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 6px;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark-800);
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+        .nav-link:hover {
+            color: var(--rani-red);
+            background: var(--rani-red-light);
+        }
+        .nav-link.active {
+            color: var(--rani-red);
+            background: var(--rani-red-light);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-catalog-nav {
+            background: transparent;
+            color: var(--dark-800);
+            border: 1px solid var(--border-light);
+            padding: 9px 18px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+        .btn-catalog-nav:hover {
+            border-color: var(--dark-800);
+            background: var(--bg-subtle);
+        }
+        .btn-primary-nav {
+            background: var(--rani-red);
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 16px var(--rani-red-glow);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+        .btn-primary-nav:hover {
+            background: var(--rani-red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--rani-red-glow);
+        }
+
+        /* Mobile Hamburger */
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 1002;
+        }
+        .hamburger-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--dark-900);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+        .hamburger-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger-btn.active span:nth-child(2) { opacity: 0; }
+        .hamburger-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* ===== HERO SLIDING BANNER ===== */
+        .hero-section {
+            position: relative;
+            height: 86vh;
+            min-height: 580px;
+            max-height: 840px;
+            overflow: hidden;
+            background: var(--dark-900);
+        }
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
+            overflow: hidden;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .hero-slide-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.08);
+            transition: transform 9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .hero-slide.active .hero-slide-bg {
+            transform: scale(1);
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg, 
+                rgba(17,19,21,0.85) 0%, 
+                rgba(17,19,21,0.65) 45%, 
+                rgba(17,19,21,0.25) 100%
+            );
+        }
+        .hero-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+        }
+        .hero-textbox {
+            max-width: 680px;
+            color: #FFFFFF;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 18px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            margin-bottom: 24px;
+        }
+        .hero-tag-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--rani-red);
+            box-shadow: 0 0 10px var(--rani-red);
+        }
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+        }
+        .hero-title .highlight {
+            color: var(--rani-red);
+            position: relative;
+        }
+        .hero-description {
+            font-size: clamp(1rem, 1.3vw, 1.2rem);
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+            margin-bottom: 36px;
+            max-width: 580px;
+        }
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-hero-primary {
+            background: var(--rani-red);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 16px 36px;
+            border-radius: var(--radius-full);
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 30px rgba(227, 30, 36, 0.4);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+        }
+        .btn-hero-primary:hover {
+            background: var(--rani-red-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(227, 30, 36, 0.55);
+        }
+        .btn-hero-glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: var(--radius-full);
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+        .btn-hero-glass:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #FFFFFF;
+            transform: translateY(-3px);
+        }
+
+        /* Slider Controls */
+        .hero-nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 20;
+            transition: var(--transition-smooth);
+        }
+        .hero-nav-arrow:hover {
+            background: var(--rani-red);
+            border-color: var(--rani-red);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .hero-nav-prev { left: 32px; }
+        .hero-nav-next { right: 32px; }
+
+        .hero-indicators {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 20;
+        }
+        .hero-indicator-dot {
+            width: 36px;
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .hero-indicator-dot.active {
+            background: var(--rani-red);
+            width: 54px;
+        }
+
+        /* ===== METRICS TRUST BAR ===== */
+        .metrics-bar {
+            position: relative;
+            z-index: 30;
+            margin-top: -48px;
+        }
+        .metrics-card-wrapper {
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 32px 20px;
+        }
+        .metric-col {
+            text-align: center;
+            padding: 12px 20px;
+            position: relative;
+        }
+        .metric-col:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 20%;
+            height: 60%;
+            width: 1px;
+            background: var(--border-light);
+        }
+        .metric-num {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dark-900);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .metric-num .accent {
+            color: var(--rani-red);
+        }
+        .metric-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== ABOUT & HERITAGE SECTION ===== */
+        .about-section {
+            background: var(--bg-main);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+            align-items: center;
+        }
+        .about-image-stack {
+            position: relative;
+        }
+        .about-main-img-card {
+            background: linear-gradient(135deg, #F8F6F2 0%, #EFEBE4 100%);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+        .about-main-img-card img {
+            max-width: 90%;
+            height: auto;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15));
+            transition: transform var(--transition-bounce);
+        }
+        .about-main-img-card:hover img {
+            transform: scale(1.05) rotate(2deg);
+        }
+        .about-experience-badge {
+            position: absolute;
+            bottom: -24px;
+            right: -24px;
+            background: var(--dark-900);
+            color: #FFFFFF;
+            padding: 24px 32px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--rani-red);
+        }
+        .about-experience-num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--rani-red);
+            line-height: 1;
+        }
+        .about-experience-text {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 4px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--rani-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+        .eyebrow::before {
+            content: '';
+            width: 28px;
+            height: 2px;
+            background: var(--rani-red);
+            border-radius: 1px;
+        }
+        .section-heading {
+            font-size: clamp(2rem, 3.2vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--dark-900);
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+        .section-heading span {
+            color: var(--rani-red);
+        }
+        .lead-text {
+            font-size: 1.05rem;
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+        .philosophy-quote {
+            background: var(--bg-cream);
+            border-left: 4px solid var(--rani-red);
+            padding: 18px 24px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-style: italic;
+            color: var(--dark-800);
+            margin-bottom: 32px;
+            font-size: 0.96rem;
+        }
+
+        .features-pill-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 36px;
+        }
+        .feature-pill {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg-subtle);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+            transition: var(--transition-smooth);
+        }
+        .feature-pill:hover {
+            border-color: var(--rani-red);
+            background: #FFFFFF;
+            box-shadow: var(--shadow-sm);
+            transform: translateX(4px);
+        }
+        .feature-pill-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--rani-red-light);
+            color: var(--rani-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .feature-pill span {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--dark-800);
+        }
+
+        /* ===== INTERACTIVE 3D TABLEWARE SHOWCASE (3D EXPERIENCE) ===== */
+        .showcase-3d-section {
+            background: radial-gradient(circle at 50% 30%, #20242A 0%, #111315 100%);
+            color: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+        }
+        .showcase-3d-section::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(227,30,36,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .showcase-3d-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .showcase-3d-stage {
+            perspective: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 480px;
+            position: relative;
+        }
+        .plate-3d-wrapper {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out;
+            cursor: grab;
+        }
+        .plate-3d-wrapper:active {
+            cursor: grabbing;
+        }
+        .plate-3d-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            filter: drop-shadow(0 30px 40px rgba(0,0,0,0.6));
+            position: relative;
+            z-index: 2;
+            transition: opacity 0.4s ease;
+        }
+        /* Specular Glint Sheen Effect */
+        .plate-sheen {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 50%, rgba(0,0,0,0.2) 100%);
+            pointer-events: none;
+            z-index: 3;
+            mix-blend-mode: overlay;
+        }
+        /* Dynamic 3D Floor Shadow */
+        .plate-floor-shadow {
+            position: absolute;
+            bottom: -40px;
+            width: 280px;
+            height: 40px;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, transparent 75%);
+            border-radius: 50%;
+            z-index: 1;
+            filter: blur(8px);
+            transform: rotateX(70deg);
+        }
+        .plate-interaction-hint {
+            margin-top: 36px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.06);
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .showcase-selector-list {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .selector-thumb {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            overflow: hidden;
+            background: #FFFFFF;
+            padding: 4px;
+            transition: var(--transition-smooth);
+        }
+        .selector-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .selector-thumb:hover {
+            transform: scale(1.1);
+            border-color: rgba(255,255,255,0.4);
+        }
+        .selector-thumb.active {
+            border-color: var(--rani-red);
+            box-shadow: 0 0 16px var(--rani-red);
+            transform: scale(1.15);
+        }
+
+        .showcase-spec-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-md);
+            padding: 32px;
+        }
+        .showcase-spec-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .showcase-spec-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+        .showcase-badge-grade {
+            background: var(--rani-red);
+            color: #FFFFFF;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .spec-list {
+            list-style: none;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .spec-item {
+            display: flex;
+            flex-direction: column;
+            background: rgba(255,255,255,0.03);
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+        }
+        .spec-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.5);
+        }
+        .spec-value {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-top: 2px;
+        }
+
+        /* ===== TWO CATEGORIES SECTION (MELAMINE & PLASTIC) ===== */
+        .categories-section {
+            background: var(--bg-cream);
+        }
+        .categories-duo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 48px;
+        }
+        .category-mega-card {
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+        .category-mega-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(227,30,36,0.3);
+        }
+        .category-hero-visual {
+            position: relative;
+            height: 280px;
+            background: linear-gradient(135deg, #F8F9FA, #EBEFF5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            overflow: hidden;
+        }
+        .category-hero-visual img {
+            max-height: 220px;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.12));
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .category-mega-card:hover .category-hero-visual img {
+            transform: scale(1.1) rotate(4deg);
+        }
+        .category-tag-floating {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--dark-900);
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .category-info-body {
+            padding: 36px 32px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .category-info-body h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--dark-900);
+            margin-bottom: 12px;
+        }
+        .category-info-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+        .category-feature-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+        .feature-chip {
+            background: var(--bg-subtle);
+            color: var(--dark-800);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+        }
+        .btn-category-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-subtle);
+            color: var(--dark-900);
+            text-decoration: none;
+            padding: 14px 24px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.92rem;
+            border: 1px solid var(--border-light);
+            transition: var(--transition-smooth);
+        }
+        .category-mega-card:hover .btn-category-action {
+            background: var(--rani-red);
+            color: #FFFFFF;
+            border-color: var(--rani-red);
+        }
+
+        /* ===== CURATED PRODUCT GALLERY ===== */
+        .gallery-section {
+            background: var(--bg-main);
+        }
+        .gallery-filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .filter-btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--dark-800);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .filter-btn:hover {
+            border-color: var(--rani-red);
+            color: var(--rani-red);
+        }
+        .filter-btn.active {
+            background: var(--rani-red);
+            border-color: var(--rani-red);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px var(--rani-red-glow);
+        }
+
+        .products-grid-layout {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .product-tile {
+            background: #FFFFFF;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .product-tile:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(227,30,36,0.3);
+        }
+        .product-tile-visual {
+            background: linear-gradient(135deg, #FAFBFD 0%, #F1F4F9 100%);
+            aspect-ratio: 1;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-tile-visual img {
+            max-width: 85%;
+            max-height: 85%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.08));
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-tile:hover .product-tile-visual img {
+            transform: scale(1.12);
+        }
+        .product-ribbon {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--rani-blue);
+            color: #FFFFFF;
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .product-ribbon.popular {
+            background: var(--rani-red);
+        }
+        .product-quickview-btn {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            color: var(--dark-800);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition-smooth);
+        }
+        .product-tile:hover .product-quickview-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .product-quickview-btn:hover {
+            background: var(--rani-red);
+            border-color: var(--rani-red);
+            color: #FFFFFF;
+            transform: scale(1.1);
+        }
+
+        .product-tile-body {
+            padding: 18px 20px 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .product-category-sub {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .product-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark-900);
+            margin-bottom: 12px;
+            line-height: 1.4;
+            transition: color 0.2s ease;
+        }
+        .product-tile:hover .product-title {
+            color: var(--rani-red);
+        }
+        .product-card-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-light);
+        }
+        .product-spec-pill {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+        .product-inquire-link {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--rani-red);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .product-inquire-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== INFINITE MARQUEE STRIP ===== */
+        .marquee-strip {
+            background: var(--rani-red);
+            padding: 16px 0;
+            overflow: hidden;
+            color: #FFFFFF;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+        .marquee-content {
+            display: flex;
+            width: max-content;
+            animation: infiniteMarquee 32s linear infinite;
+            gap: 48px;
+        }
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            white-space: nowrap;
+        }
+        .marquee-item::after {
+            content: '✦';
+            color: rgba(255,255,255,0.7);
+            font-size: 0.8rem;
+        }
+        @keyframes infiniteMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ===== COMPARISON MATRIX (MELAMINE VS PLASTIC) ===== */
+        .comparison-section {
+            background: var(--bg-subtle);
+        }
+        .comparison-card {
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-top: 48px;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .comparison-table th {
+            background: var(--bg-subtle);
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--dark-900);
+        }
+        .comparison-table th:first-child { width: 34%; }
+        .comparison-table th:nth-child(2) { width: 33%; color: var(--rani-red); }
+        .comparison-table th:nth-child(3) { width: 33%; color: var(--rani-blue); }
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .feature-title-cell {
+            font-weight: 700;
+            color: var(--dark-800);
+            font-size: 0.92rem;
+        }
+        .comparison-badge-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: #10B981;
+        }
+
+        /* ===== WHY CHOOSE RANI (SIX PILLARS) ===== */
+        .why-section {
+            background: var(--bg-main);
+        }
+        .why-pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 48px;
+        }
+        .pillar-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 36px 28px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rani-red), var(--rani-blue));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .pillar-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+        .pillar-card:hover::before {
+            opacity: 1;
+        }
+        .pillar-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-md);
+            background: var(--rani-red-light);
+            color: var(--rani-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+            transition: var(--transition-smooth);
+        }
+        .pillar-card:hover .pillar-icon-box {
+            background: var(--rani-red);
+            color: #FFFFFF;
+            transform: scale(1.08) rotate(4deg);
+        }
+        .pillar-card h4 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--dark-900);
+            margin-bottom: 10px;
+        }
+        .pillar-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        /* ===== VISION, MISSION & VALUES ===== */
+        .purpose-section {
+            background: linear-gradient(135deg, #FAF7F2 0%, #FFFFFF 100%);
+        }
+        .purpose-duo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+        .purpose-card {
+            padding: 44px 36px;
+            border-radius: var(--radius-lg);
+            position: relative;
+            border: 1px solid var(--border-light);
+        }
+        .purpose-card.vision-box {
+            background: var(--dark-900);
+            color: #FFFFFF;
+            border: none;
+        }
+        .purpose-card.mission-box {
+            background: #FFFFFF;
+            box-shadow: var(--shadow-md);
+        }
+        .purpose-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .vision-box .purpose-badge { color: var(--rani-red); }
+        .mission-box .purpose-badge { color: var(--rani-blue); }
+        .purpose-card h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+        .purpose-card p {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            opacity: 0.88;
+        }
+        .values-horizontal-bar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+        .val-pill {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 24px 16px;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+        .val-pill:hover {
+            border-color: var(--rani-red);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+        .val-pill-icon {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .val-pill h5 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--dark-900);
+            margin-bottom: 4px;
+        }
+        .val-pill p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* ===== EXPANDED CONTACT & DEALERSHIP HUB (FUTURE EXPANSION) ===== */
+        .contact-hub-section {
+            background: var(--bg-main);
+        }
+        .contact-hub-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 48px;
+            margin-top: 48px;
+        }
+        .contact-info-card {
+            background: var(--dark-900);
+            color: #FFFFFF;
+            border-radius: var(--radius-lg);
+            padding: 44px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .contact-info-header h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .contact-info-header p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+        .contact-details-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+        .contact-detail-row {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .contact-icon-bubble {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            background: rgba(255,255,255,0.08);
+            color: var(--rani-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+        .contact-text-block h5 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 3px;
+        }
+        .contact-text-block p, .contact-text-block a {
+            color: #FFFFFF;
+            font-size: 0.92rem;
+            text-decoration: none;
+            line-height: 1.5;
+        }
+        .contact-text-block a:hover {
+            color: var(--rani-red);
+        }
+        .contact-badge-rajkot {
+            margin-top: 32px;
+            padding: 16px;
+            background: rgba(255,255,255,0.05);
+            border-radius: var(--radius-sm);
+            border: 1px dashed rgba(255,255,255,0.2);
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Inquiry Form */
+        .inquiry-form-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-sm);
+        }
+        .inquiry-tabs-nav {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+        .inquiry-tab-btn {
+            background: none;
+            border: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .inquiry-tab-btn.active {
+            background: var(--rani-red);
+            color: #FFFFFF;
+        }
+        .form-row-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--dark-800);
+            margin-bottom: 6px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            color: var(--dark-900);
+            background: #FFFFFF;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--rani-red);
+            box-shadow: 0 0 0 3px rgba(227,30,36,0.12);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 110px;
+        }
+        .btn-submit-inquiry {
+            width: 100%;
+            background: var(--rani-red);
+            color: #FFFFFF;
+            border: none;
+            padding: 15px;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px var(--rani-red-glow);
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-submit-inquiry:hover {
+            background: var(--rani-red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px var(--rani-red-glow);
+        }
+
+        /* Form Feedback Banner */
+        .form-success-banner {
+            display: none;
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+        .form-success-banner.active { display: block; }
+        .form-success-icon {
+            width: 48px;
+            height: 48px;
+            background: #10B981;
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 1.4rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: var(--dark-900);
+            color: rgba(255,255,255,0.7);
+            padding: 80px 0 0;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-grid-top {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+            gap: 48px;
+            margin-bottom: 64px;
+        }
+        .footer-brand-pane img {
+            height: 48px;
+            width: auto;
+            margin-bottom: 20px;
+            filter: brightness(10);
+        }
+        .footer-brand-pane p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 24px;
+        }
+        .footer-social-links {
+            display: flex;
+            gap: 10px;
+        }
+        .social-circle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+        .social-circle-btn:hover {
+            background: var(--rani-red);
+            transform: translateY(-3px);
+        }
+
+        .footer-nav-col h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 22px;
+            letter-spacing: 0.5px;
+        }
+        .footer-links-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-links-list a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+            display: inline-block;
+        }
+        .footer-links-list a:hover {
+            color: var(--rani-red);
+            transform: translateX(4px);
+        }
+
+        .footer-bottom-bar {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.4);
+        }
+        .footer-legal-links {
+            display: flex;
+            gap: 20px;
+        }
+        .footer-legal-links a {
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+        }
+        .footer-legal-links a:hover {
+            color: var(--rani-red);
+        }
+
+        /* ===== FLOATING ACTION BUTTONS ===== */
+        .floating-action-bar {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .fab-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--dark-900);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+        .fab-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+        .fab-whatsapp {
+            background: #25D366;
+        }
+        .fab-whatsapp:hover {
+            background: #1EBE5B;
+        }
+        .fab-top {
+            background: var(--rani-red);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+        }
+        .fab-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ===== MODAL WINDOWS (FUTURE EXPANSION DIALOGS) ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(17,19,21,0.75);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-window {
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            max-width: 680px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: var(--shadow-3d);
+            transform: scale(0.92);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-overlay.active .modal-window {
+            transform: scale(1);
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-subtle);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--dark-800);
+            z-index: 10;
+            transition: var(--transition-smooth);
+        }
+        .modal-close-btn:hover {
+            background: var(--rani-red);
+            color: #FFFFFF;
+        }
+        .modal-body {
+            padding: 40px;
+        }
+
+        /* Quick View Modal Details */
+        .qv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 32px;
+            align-items: center;
+        }
+        .qv-image-box {
+            background: var(--bg-subtle);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            text-align: center;
+        }
+        .qv-image-box img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+        }
+
+        /* ===== SCROLL REVEAL UTILITIES ===== */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE BREAKPOINTS ===== */
+        @media (max-width: 1024px) {
+            .products-grid-layout { grid-template-columns: repeat(3, 1fr); }
+            .why-pillars-grid { grid-template-columns: repeat(2, 1fr); }
+            .values-horizontal-bar { grid-template-columns: repeat(3, 1fr); }
+            .footer-grid-top { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+            .showcase-3d-grid { grid-template-columns: 1fr; gap: 48px; }
+        }
+
+        @media (max-width: 768px) {
+            .announcement-bar .container { justify-content: center; }
+            .announcement-right { display: none; }
+            .hamburger-btn { display: flex; }
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(255,255,255,0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 16px;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease, visibility 0.3s ease;
+                z-index: 1001;
+            }
+            .nav-menu.open {
+                opacity: 1;
+                visibility: visible;
+            }
+            .nav-link { font-size: 1.25rem; }
+            .nav-actions { display: none; }
+
+            .hero-section { height: 75vh; min-height: 480px; }
+            .hero-title { font-size: 2.2rem; }
+            .hero-nav-arrow { display: none; }
+
+            .metrics-card-wrapper { grid-template-columns: repeat(2, 1fr); }
+            .metric-col:nth-child(2)::after { display: none; }
+
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-experience-badge { bottom: -16px; right: 0; }
+
+            .categories-duo-grid { grid-template-columns: 1fr; }
+            .products-grid-layout { grid-template-columns: repeat(2, 1fr); }
+
+            .why-pillars-grid { grid-template-columns: 1fr; }
+            .purpose-duo-grid { grid-template-columns: 1fr; }
+            .values-horizontal-bar { grid-template-columns: repeat(2, 1fr); }
+
+            .contact-hub-grid { grid-template-columns: 1fr; }
+            .form-row-2col { grid-template-columns: 1fr; }
+            .qv-grid { grid-template-columns: 1fr; }
+
+            .footer-grid-top { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid-layout { grid-template-columns: 1fr; }
+            .metrics-card-wrapper { grid-template-columns: 1fr; }
+            .metric-col::after { display: none; }
+            .values-horizontal-bar { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .btn-hero-primary, .btn-hero-glass { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-emblem">
+            <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 4L66 36L92 14L82 60L18 60L8 14L34 36L50 4Z" fill="#E31E24"/>
+                <rect x="16" y="64" width="68" height="10" rx="5" fill="#2388D9"/>
+            </svg>
+        </div>
+        <div class="preloader-brand">RANI<span>.</span></div>
+        <div style="font-size: 0.76rem; letter-spacing: 3px; color: rgba(255,255,255,0.6); text-transform: uppercase;">Committed To Superior Quality</div>
+        <div class="preloader-line"><div class="preloader-bar"></div></div>
+    </div>
+
+    <!-- CURSOR GLOW (DESKTOP INTERACTIVE) -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <div class="container">
+            <div class="announcement-left">
+                <span class="announcement-badge">Est. 1999</span>
+                <span class="announcement-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Rajkot, Gujarat, India
+                </span>
+                <span class="announcement-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <a href="mailto:ranimelamine.co@gmail.com">ranimelamine.co@gmail.com</a>
+                </span>
+            </div>
+            <div class="announcement-right">
+                <span>Serving Pan-India &amp; International Markets</span>
+                <span style="opacity: 0.3;">|</span>
+                <a href="#contact" style="color: #E31E24; font-weight: 700; text-decoration: none;">Dealership Inquiries &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="brand-logo" title="Rani Melamine Mfg. Co.">
+                <img src="LOGO.png" alt="Rani - Committed To Superior Quality">
+            </a>
+
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#hero" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
+                    <li><a href="#showcase3d" class="nav-link">3D Studio</a></li>
+                    <li><a href="#categories" class="nav-link">Collections</a></li>
+                    <li><a href="#gallery" class="nav-link">Catalog</a></li>
+                    <li><a href="#comparison" class="nav-link">Why Rani</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn-catalog-nav" onclick="openBrochureModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Brochure
+                </button>
+                <a href="#contact" class="btn-primary-nav">
+                    Inquire Now
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SLIDER BANNER -->
+    <section class="hero-section" id="hero">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="hero-slide active" data-slide="0">
+                <img src="banners/banner1.jpg" alt="Luxury Tableware Banquet Dining" class="hero-slide-bg">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="container">
+                        <div class="hero-textbox">
+                            <div class="hero-tag">
+                                <span class="hero-tag-dot"></span>
+                                Established 1999 &bull; Rajkot, India
+                            </div>
+                            <h1 class="hero-title">Elevating <span class="highlight">Everyday</span> Dining</h1>
+                            <p class="hero-description">At Rani Melamine Mfg. Co., we combine superior material grade, practical ergonomics, and timeless artistry to craft tableware that transforms every meal into a celebration.</p>
+                            <div class="hero-buttons">
+                                <a href="#categories" class="btn-hero-primary">
+                                    Explore Collections
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </a>
+                                <a href="#showcase3d" class="btn-hero-glass">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                    Interactive 3D View
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero-slide" data-slide="1">
+                <img src="banners/banner2.jpg" alt="Modern Melamine Tableware Close-up" class="hero-slide-bg">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="container">
+                        <div class="hero-textbox">
+                            <div class="hero-tag">
+                                <span class="hero-tag-dot"></span>
+                                Precision Engineering &bull; Modern Design
+                            </div>
+                            <h1 class="hero-title">Crafted For <span class="highlight">Modern</span> Living</h1>
+                            <p class="hero-description">Engineered for hotels, banquets, catering, and contemporary homes. 100% Food-Grade, shatter-resistant, stain-proof, and designed to impress.</p>
+                            <div class="hero-buttons">
+                                <a href="#gallery" class="btn-hero-primary">
+                                    View Full Catalog
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </a>
+                                <a href="#contact" class="btn-hero-glass">
+                                    B2B &amp; Bulk Orders
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="hero-slide" data-slide="2">
+                <img src="banners/banner3.jpg" alt="Indian Family Gathering Dinner Table" class="hero-slide-bg">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="container">
+                        <div class="hero-textbox">
+                            <div class="hero-tag">
+                                <span class="hero-tag-dot"></span>
+                                Warmth &bull; Togetherness &bull; Trust
+                            </div>
+                            <h1 class="hero-title">Where <span class="highlight">Families</span> Gather</h1>
+                            <p class="hero-description">From morning breakfast to joyful family feasts, our tableware has brought families together across generations with enduring beauty and unmatched durability.</p>
+                            <div class="hero-buttons">
+                                <a href="#about" class="btn-hero-primary">
+                                    Our Story Since 1999
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </a>
+                                <button class="btn-hero-glass" onclick="openBrochureModal()">
+                                    Download Brochure
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <button class="hero-nav-arrow hero-nav-prev" id="heroPrev" aria-label="Previous Slide">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="hero-nav-arrow hero-nav-next" id="heroNext" aria-label="Next Slide">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="hero-indicators" id="heroIndicators">
+            <div class="hero-indicator-dot active" data-index="0"></div>
+            <div class="hero-indicator-dot" data-index="1"></div>
+            <div class="hero-indicator-dot" data-index="2"></div>
+        </div>
+    </section>
+
+    <!-- METRICS TRUST BAR -->
+    <section class="metrics-bar">
+        <div class="container">
+            <div class="metrics-card-wrapper reveal-up">
+                <div class="metric-col">
+                    <div class="metric-num"><span class="count-up" data-target="25">0</span><span class="accent">+</span></div>
+                    <div class="metric-title">Years of Excellence</div>
+                </div>
+                <div class="metric-col">
+                    <div class="metric-num"><span class="count-up" data-target="500">0</span><span class="accent">+</span></div>
+                    <div class="metric-title">Unique Designs</div>
+                </div>
+                <div class="metric-col">
+                    <div class="metric-num"><span class="count-up" data-target="100">0</span><span class="accent">%</span></div>
+                    <div class="metric-title">Food Grade Certified</div>
+                </div>
+                <div class="metric-col">
+                    <div class="metric-num"><span class="count-up" data-target="50">0</span><span class="accent">+</span></div>
+                    <div class="metric-title">Cities &amp; Export Ports</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section section-py" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image-stack reveal-up">
+                    <div class="about-main-img-card">
+                        <img src="MELAMINE/18.png" alt="Rani Premium Serving Collection">
+                    </div>
+                    <div class="about-experience-badge">
+                        <div class="about-experience-num">1999</div>
+                        <div class="about-experience-text">Proud Heritage</div>
+                    </div>
+                </div>
+
+                <div class="about-content reveal-up">
+                    <div class="eyebrow">About Rani Melamine Mfg. Co.</div>
+                    <h2 class="section-heading">A Legacy of <span>Quality.</span><br>A Commitment to Excellence.</h2>
+                    <p class="lead-text">
+                        Established in 1999, Rani Melamine Mfg. Co. is a prominent Rajkot-based manufacturer specializing in high-grade melamine and virgin plastic tableware, serving discerning households, hospitality giants, and international markets.
+                    </p>
+                    
+                    <div class="philosophy-quote">
+                        &ldquo;At Rani Melamine Mfg. Co., manufacturing is more than producing crockery. It is about creating products that fulfill everyday requirements through careful attention to design, functionality, and lasting quality.&rdquo;
+                    </div>
+
+                    <div class="features-pill-grid">
+                        <div class="feature-pill">
+                            <div class="feature-pill-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <span>100% Pure Virgin Resin</span>
+                        </div>
+                        <div class="feature-pill">
+                            <div class="feature-pill-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <span>Break &amp; Chip Resistant</span>
+                        </div>
+                        <div class="feature-pill">
+                            <div class="feature-pill-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <span>Heat Tolerant (-20&deg;C to +120&deg;C)</span>
+                        </div>
+                        <div class="feature-pill">
+                            <div class="feature-pill-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <span>Commercial Dishwasher Safe</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <button class="btn-primary-nav" style="padding: 14px 28px; font-size: 0.95rem;" onclick="openAboutModal()">
+                            Read Our Story
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                        <a href="#contact" class="btn-catalog-nav" style="padding: 14px 24px; font-size: 0.95rem;">
+                            Meet Our Team
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE 3D TABLEWARE SHOWCASE (3D EXPERIENCE) -->
+    <section class="showcase-3d-section section-py" id="showcase3d">
+        <div class="container">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto 50px;" class="reveal-up">
+                <div class="eyebrow" style="justify-content: center; color: var(--rani-red);">Virtual 3D Studio</div>
+                <h2 class="section-heading" style="color: #FFFFFF;">Interactive <span>3D Product</span> Experience</h2>
+                <p style="color: rgba(255,255,255,0.7); font-size: 1.05rem;">
+                    Move your mouse or drag the plate below to view its three-dimensional depth, surface luster, and craftsmanship in real-time.
+                </p>
+            </div>
+
+            <div class="showcase-3d-grid">
+                <!-- 3D Interactive Stage -->
+                <div class="showcase-3d-stage reveal-up" id="stage3D">
+                    <div class="plate-3d-wrapper" id="plate3D">
+                        <img src="MELAMINE/1.png" alt="3D Showcase Plate" class="plate-3d-img" id="current3DPlateImg">
+                        <div class="plate-sheen"></div>
+                    </div>
+                    <div class="plate-floor-shadow" id="plateShadow"></div>
+
+                    <div class="plate-interaction-hint">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+                        Click &amp; Drag or Move Mouse to Rotate in 3D Space
+                    </div>
+
+                    <!-- Selector Thumbnails -->
+                    <div class="showcase-selector-list" id="plateSelectors">
+                        <div class="selector-thumb active" data-img="MELAMINE/1.png" data-title="Marble Luxe Plate" data-cat="Melamine Collection" data-dia="11.0 Inches" data-weight="320g">
+                            <img src="MELAMINE/1.png" alt="Marble Luxe">
+                        </div>
+                        <div class="selector-thumb" data-img="MELAMINE/4.png" data-title="Royale Gold Border Platter" data-cat="Melamine Collection" data-dia="11.5 Inches" data-weight="340g">
+                            <img src="MELAMINE/4.png" alt="Royale Gold">
+                        </div>
+                        <div class="selector-thumb" data-img="MELAMINE/7.png" data-title="Rustic Woodgrain Series" data-cat="Melamine Collection" data-dia="10.8 Inches" data-weight="315g">
+                            <img src="MELAMINE/7.png" alt="Rustic Woodgrain">
+                        </div>
+                        <div class="selector-thumb" data-img="MELAMINE/13.png" data-title="Crackle Porcelain Finish" data-cat="Melamine Collection" data-dia="11.0 Inches" data-weight="330g">
+                            <img src="MELAMINE/13.png" alt="Crackle Porcelain">
+                        </div>
+                        <div class="selector-thumb" data-img="PLASTIC/final/38.png" data-title="Contemporary Orbit Plate" data-cat="Virgin Plastic Series" data-dia="10.5 Inches" data-weight="210g">
+                            <img src="PLASTIC/final/38.png" alt="Contemporary Orbit">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Specifications & Details Card -->
+                <div class="showcase-3d-details reveal-up">
+                    <div class="showcase-spec-card">
+                        <div class="showcase-spec-header">
+                            <div>
+                                <span style="font-size: 0.75rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1.5px;" id="specCategory">Melamine Collection</span>
+                                <h3 class="showcase-spec-title" id="specTitle">Marble Luxe Dinner Plate</h3>
+                            </div>
+                            <span class="showcase-badge-grade">Grade-A Pure</span>
+                        </div>
+
+                        <p style="color: rgba(255,255,255,0.75); font-size: 0.95rem; line-height: 1.7;">
+                            Crafted with high-pressure thermosetting melamine resin and high-gloss protective glaze. Resembles natural Italian marble with zero porosity, stain defense, and shatter-proof resilience.
+                        </p>
+
+                        <div class="spec-list">
+                            <div class="spec-item">
+                                <span class="spec-label">Diameter</span>
+                                <span class="spec-value" id="specDiameter">11.0 Inches</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Weight Approx.</span>
+                                <span class="spec-value" id="specWeight">320 Grams</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Thermal Range</span>
+                                <span class="spec-value">-20&deg;C to +120&deg;C</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Dishwasher Safe</span>
+                                <span class="spec-value">Yes (Commercial)</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 14px; margin-top: 24px;">
+                            <button class="btn-hero-primary" style="flex-grow: 1; justify-content: center; padding: 14px 20px; font-size: 0.92rem;" onclick="inquireFromProduct('Marble Luxe Dinner Plate')">
+                                Inquire For Wholesale
+                            </button>
+                            <button class="btn-hero-glass" style="padding: 14px 20px; font-size: 0.92rem;" onclick="reset3DPlate()">
+                                Reset Angle
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TWO CORE CATEGORIES SECTION -->
+    <section class="categories-section section-py" id="categories">
+        <div class="container">
+            <div style="text-align: center; max-width: 680px; margin: 0 auto;" class="reveal-up">
+                <div class="eyebrow" style="justify-content: center;">Product Lines</div>
+                <h2 class="section-heading">Two Signatures. <span>Infinite</span> Elegance.</h2>
+                <p class="lead-text">
+                    Whether you require the regal weight and gloss of melamine or the everyday versatility and toughness of virgin plastic, Rani offers a curated selection.
+                </p>
+            </div>
+
+            <div class="categories-duo-grid">
+                <!-- Melamine Mega Card -->
+                <div class="category-mega-card reveal-up">
+                    <div class="category-hero-visual">
+                        <span class="category-tag-floating">Flagship Range</span>
+                        <img src="MELAMINE/4.png" alt="Melamine Crockery Range">
+                    </div>
+                    <div class="category-info-body">
+                        <h3>Melamine Tableware</h3>
+                        <p>
+                            Formulated with high-density thermoset melamine, giving the luxurious look, weighty feel, and ceramic luster of fine porcelain without the fragility. Ideal for banquet halls, hotels, and luxury home dining.
+                        </p>
+                        <div class="category-feature-chips">
+                            <span class="feature-chip">Fine Ceramic Luster</span>
+                            <span class="feature-chip">Stain &amp; Scratch Proof</span>
+                            <span class="feature-chip">Shatter-Resistant</span>
+                            <span class="feature-chip">24+ Designer Patterns</span>
+                        </div>
+                        <a href="#gallery" class="btn-category-action" onclick="filterGalleryBy('melamine')">
+                            <span>Explore 24+ Melamine Designs</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Plastic Mega Card -->
+                <div class="category-mega-card reveal-up">
+                    <div class="category-hero-visual" style="background: linear-gradient(135deg, #FDF8F3, #F5ECE0);">
+                        <span class="category-tag-floating" style="background: var(--rani-blue);">Versatile Range</span>
+                        <img src="PLASTIC/final/9.png" alt="Plastic Tableware Range">
+                    </div>
+                    <div class="category-info-body">
+                        <h3>Virgin Plastic Crockery</h3>
+                        <p>
+                            Manufactured from 100% pure food-grade polypropylene and virgin polymers. Ultra-durable, feather-light, completely unbreakable, and available in an extensive range of playful colors and geometric shapes.
+                        </p>
+                        <div class="category-feature-chips">
+                            <span class="feature-chip">BPA-Free Virgin Polymer</span>
+                            <span class="feature-chip">Unbreakable Toughness</span>
+                            <span class="feature-chip">Ergonomic &amp; Lightweight</span>
+                            <span class="feature-chip">40+ Daily Utilities</span>
+                        </div>
+                        <a href="#gallery" class="btn-category-action" onclick="filterGalleryBy('plastic')">
+                            <span>Explore 40+ Plastic Designs</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURATED PRODUCT GALLERY -->
+    <section class="gallery-section section-py" id="gallery">
+        <div class="container">
+            <div class="gallery-filter-bar reveal-up">
+                <div>
+                    <div class="eyebrow">Featured Showcase</div>
+                    <h2 class="section-heading" style="margin-bottom: 0;">Explore Our <span>Curated</span> Range</h2>
+                </div>
+
+                <div class="filter-btn-group">
+                    <button class="filter-btn active" data-filter="all">All Tableware</button>
+                    <button class="filter-btn" data-filter="melamine">Melamine Series</button>
+                    <button class="filter-btn" data-filter="plastic">Plastic Series</button>
+                    <button class="filter-btn" data-filter="sets">Bowls &amp; Platters</button>
+                </div>
+            </div>
+
+            <div class="products-grid-layout" id="productsGrid">
+                <!-- Item 1: Melamine Marble -->
+                <div class="product-tile" data-category="melamine" data-type="plates">
+                    <div class="product-tile-visual">
+                        <span class="product-ribbon popular">Best Seller</span>
+                        <img src="MELAMINE/1.png" alt="Marble Luxe Dinner Plate">
+                        <button class="product-quickview-btn" onclick="openQuickView('MELAMINE/1.png', 'Marble Luxe Dinner Plate', 'Melamine', '11.0 inch', 'Thermoset Melamine', 'Italian Carrara Marble inspired pattern with scratch-proof glossy sealant.')" title="Quick View">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-tile-body">
+                        <span class="product-category-sub">Melamine &bull; Plate</span>
+                        <h4 class="product-title">Marble Luxe Dinner Plate</h4>
+                        <div class="product-card-footer">
+                            <span class="product-spec-pill">11.0\" &bull; Heavy Duty</span>
+                            <a href="#contact" class="product-inquire-link" onclick="prefillProduct('Marble Luxe Dinner Plate')">Inquire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2: Melamine Woodgrain -->
+                <div class="product-tile" data-category="melamine" data-type="plates">
+                    <div class="product-tile-visual">
+                        <span class="product-ribbon">Artisan</span>
+                        <img src="MELAMINE/7.png" alt="Rustic Woodgrain Platter">
+                        <button class="product-quickview-btn" onclick="openQuickView('MELAMINE/7.png', 'Rustic Woodgrain Platter', 'Melamine', '10.8 inch', 'Thermoset Melamine', 'Natural oak woodgrain print with organic earth tones. 100% moisture resistant.')" title="Quick View">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-tile-body">
+                        <span class="product-category-sub">Melamine &bull; Plate</span>
+                        <h4 class="product-title">Rustic Woodgrain Platter</h4>
+                        <div class="product-card-footer">
+                            <span class="product-spec-pill">10.8\" &bull; Matte Finish</span>
+                            <a href="#contact" class="product-inquire-link" onclick="prefillProduct('Rustic Woodgrain Platter')">Inquire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Melamine Gold Border -->
+                <div class="product-tile" data-category="melamine" data-type="plates">
+                    <div class="product-tile-visual">
+                        <span class="product-ribbon popular">Royale</span>
+                        <img src="MELAMINE/4.png" alt="Imperial Gold Border Plate">
+                        <button class="product-quickview-btn" onclick="openQuickView('MELAMINE/4.png', 'Imperial Gold Border Plate', 'Melamine', '11.5 inch', 'Thermoset Melamine', 'Regal gold filigree motif with forest emerald rim. Designed for luxury banquets.')" title="Quick View">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-tile-body">
+                        <span class="product-category-sub">Melamine &bull; Royal</span>
+                        <h4 class="product-title">Imperial Gold Border Plate</h4>
+                        <div class="product-card-footer">
+                            <span class="product-spec-pill">11.5\" &bull; Banquet Grade</span>
+                            <a href="#contact" class="product-inquire-link" onclick="prefillProduct('Imperial Gold Border Plate')">Inquire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4: Melamine Crackle -->
+                <div class="product-tile" data-category="melamine" data-type="plates">
+                    <div class="product-tile-visual">
+                        <img src="MELAMINE/13.png" alt="Crackle Glaze Plate">
+                        <button class="product-quickview-btn" onclick="openQuickView('MELAMINE/13.png', 'Crackle Glaze Plate', 'Melamine', '11.0 inch', 'Thermoset Melamine', 'Intricate earthenware crackle texture replicated with high-impact thermoset resin.')" title="Quick View">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-tile-body">
+                        <span class="product-category-sub">Melamine &bull; Textured</span>
+                        <h4 class="product-title">Crackle Glaze Designer Plate</h4>
+                        <div class="product-card-footer">
+                            <span class="product-spec-pill">11.0\" &bull; High Luster</span>
+                            <a href="#contact" class="product-inquire-link" onclick="prefillProduct('Crackle Glaze Designer Plate')">Inquire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5: Melamine Bowl & Platter Set -->
+                <div class="product-tile" data-category="melamine" data-type="sets">
+                    <div class="product-tile-visual">
+                        <span class="product-ribbon">Set</span>
+                        <img src="MELAMINE/18.png" alt="Imperial White Serving Set">
+                        <button class="product-quickview-btn" onclick="openQuickView('MELAMINE/18.png', 'Imperial White Serving Set', 'Melamine', 'Soup Bowl + Platter + Spoon', 'Thermoset Melamine', 'Comprehensive fine dining serving trio in pearlized warm marble white.')" title="Quick View">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-tile-body">
+                        <span class="product-category-sub">Melamine &bull; Serving</span>
+                        <h4 class="product-title">Imperial White Serving Set</h4>
+                        <div class="product-card-footer">
+                            <span class="product-spec-pill">3-Piece &bull; Soup &amp; Snack</span>
+                            <a href="#contact" class="product-inquire-link" onclick="prefillProduct('Imperial White Serving Set')">Inquire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6: Melamine Abstract Geo -->
+                <div class="product-tile" data-category="melamine" data-type="plates">
+                    <div class="product-tile-visual">
+                        <img src="MELAMINE/11.png" alt="Crimson Ring Feast Plate">
+                        <button class="product-quickview-btn" onclick="openQuickView('MELAMINE/11.png', 'Crimson Ring Feast Plate', 'Melamine', '11.0 inch', 'Thermoset Melamine', 'Signature brand red rings with geometric accent detailing.')" title="Quick View">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-tile-body">
+                        <span class="product-category-sub">Melamine &bull; Contemporary</span>
+                        <h4 class="product-title">Crimson Ring Feast Plate</h4>
+                        <div class="product-card-footer">
+                            <span class="product-spec-pill">11.0\" &bull; Contemporary</span>
+                            <a href="#contact" class="product-inquire-link" onclick="prefillProduct('Crimson Ring Feast Plate')">Inquire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 7: Plastic Floral Plate -->
+                <div class="product-tile" data-category="plastic" data-type="plates">
+                    <div class="product-tile-visual">
+                        <span class="product-ribbon">Daily Fresh</span>
+                        <img src="PLASTIC/final/9.png" alt="Floral Charm Plate">
+                        <button class="product-quickview-btn" onclick="openQuickView('PLASTIC/final/9.png', 'Floral Charm Plate', 'Plastic', '10.5 inch', 'Food-Grade Virgin PP', 'Delicate lavender floral print with fluted petal borders. Light and unbreakable.')" title="Quick View">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-tile-body">
+                        <span class="product-category-sub">Plastic &bull; Daily Dining</span>
+                        <h4 class="product-title">Floral Charm Plate</h4>
+                        <div class="product-card-footer">
+                            <span class="product-spec-pill">10.5\" &bull; Fluted Edge</span>
+                            <a href="#contact" class="product-inquire-link" onclick="prefillProduct('Floral Charm Plate')">Inquire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 8: Plastic Geometric Orbit -->
+                <div class="product-tile" data-category="plastic" data-type="plates">
+                    <div class="product-tile-visual">
+                        <img src="PLASTIC/final/38.png" alt="Abstract Orbit Platter">
+                        <button class="product-quickview-btn" onclick="openQuickView('PLASTIC/final/38.png', 'Abstract Orbit Platter', 'Plastic', '11.0 inch', 'Food-Grade Virgin PP', 'Modernist Bauhaus-inspired concentric red and charcoal arcs on clean white base.')" title="Quick View">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-tile-body">
+                        <span class="product-category-sub">Plastic &bull; Modern Art</span>
+                        <h4 class="product-title">Abstract Orbit Platter</h4>
+                        <div class="product-card-footer">
+                            <span class="product-spec-pill">11.0\" &bull; Modernist</span>
+                            <a href="#contact" class="product-inquire-link" onclick="prefillProduct('Abstract Orbit Platter')">Inquire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 9: Plastic Geometric Rim -->
+                <div class="product-tile" data-category="plastic" data-type="plates">
+                    <div class="product-tile-visual">
+                        <img src="PLASTIC/final/26.png" alt="Octa Sand Dinner Plate">
+                        <button class="product-quickview-btn" onclick="openQuickView('PLASTIC/final/26.png', 'Octa Sand Dinner Plate', 'Plastic', '11.0 inch', 'Virgin Polymer', 'Matte sandstone fleck texture with octagonal beveled rim.')" title="Quick View">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-tile-body">
+                        <span class="product-category-sub">Plastic &bull; Earth Series</span>
+                        <h4 class="product-title">Octa Sand Dinner Plate</h4>
+                        <div class="product-card-footer">
+                            <span class="product-spec-pill">11.0\" &bull; Octagonal</span>
+                            <a href="#contact" class="product-inquire-link" onclick="prefillProduct('Octa Sand Dinner Plate')">Inquire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 10: Plastic Terra Cup -->
+                <div class="product-tile" data-category="plastic" data-type="cups">
+                    <div class="product-tile-visual">
+                        <span class="product-ribbon">Trending</span>
+                        <img src="PLASTIC/final/50.png" alt="Ribbed Terra Drinkware Cup">
+                        <button class="product-quickview-btn" onclick="openQuickView('PLASTIC/final/50.png', 'Ribbed Terra Drinkware Cup', 'Plastic', '250 ml', 'BPA-Free Polypropylene', 'Terracotta-colored fluted beverage cup with heat-dissipating ridges.')" title="Quick View">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-tile-body">
+                        <span class="product-category-sub">Plastic &bull; Drinkware</span>
+                        <h4 class="product-title">Ribbed Terra Cup</h4>
+                        <div class="product-card-footer">
+                            <span class="product-spec-pill">250ml &bull; Ribbed Grip</span>
+                            <a href="#contact" class="product-inquire-link" onclick="prefillProduct('Ribbed Terra Cup')">Inquire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 11: Plastic Octa Platter -->
+                <div class="product-tile" data-category="plastic" data-type="sets">
+                    <div class="product-tile-visual">
+                        <img src="PLASTIC/final/27.png" alt="Royal Blue Border Tray">
+                        <button class="product-quickview-btn" onclick="openQuickView('PLASTIC/final/27.png', 'Royal Blue Border Tray', 'Plastic', '12.0 inch', 'Virgin Polymer', 'Two-tone serving tray featuring dipping cup cavities and cobalt border.')" title="Quick View">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-tile-body">
+                        <span class="product-category-sub">Plastic &bull; Serving</span>
+                        <h4 class="product-title">Royal Blue Border Tray</h4>
+                        <div class="product-card-footer">
+                            <span class="product-spec-pill">12.0\" &bull; Platter Set</span>
+                            <a href="#contact" class="product-inquire-link" onclick="prefillProduct('Royal Blue Border Tray')">Inquire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 12: Plastic Appetizer Dish -->
+                <div class="product-tile" data-category="plastic" data-type="sets">
+                    <div class="product-tile-visual">
+                        <img src="PLASTIC/final/18.png" alt="Two-Tone Dip &amp; Snack Platter">
+                        <button class="product-quickview-btn" onclick="openQuickView('PLASTIC/final/18.png', 'Two-Tone Dip & Snack Platter', 'Plastic', '11.5 inch', 'BPA-Free Polymer', 'Hexagonal multi-compartment dish ideal for appetizers and chutneys.')" title="Quick View">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </button>
+                    </div>
+                    <div class="product-tile-body">
+                        <span class="product-category-sub">Plastic &bull; Appetizer</span>
+                        <h4 class="product-title">Dual-Tone Snack Platter</h4>
+                        <div class="product-card-footer">
+                            <span class="product-spec-pill">Multi-Sectional</span>
+                            <a href="#contact" class="product-inquire-link" onclick="prefillProduct('Dual-Tone Snack Platter')">Inquire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Catalog CTA Banner -->
+            <div style="margin-top: 50px; background: linear-gradient(135deg, var(--dark-900), #20242A); border-radius: var(--radius-lg); padding: 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;" class="reveal-up">
+                <div>
+                    <h3 style="color: #FFFFFF; font-size: 1.6rem; font-weight: 800; margin-bottom: 6px;">Looking for Our Complete 500+ Design Catalog?</h3>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">Download the full high-resolution digital catalog with detailed sizes, packaging units, and wholesale rates.</p>
+                </div>
+                <button class="btn-hero-primary" onclick="openBrochureModal()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download Catalog (PDF)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE STRIP -->
+    <div class="marquee-strip">
+        <div class="marquee-content">
+            <div class="marquee-item">Established in 1999 &bull; Rajkot</div>
+            <div class="marquee-item">100% Pure Virgin Melamine</div>
+            <div class="marquee-item">BPA-Free Food Grade Polymers</div>
+            <div class="marquee-item">Commercial Hospitality Grade</div>
+            <div class="marquee-item">Pan-India Distribution</div>
+            <div class="marquee-item">Global Export Ready</div>
+            <div class="marquee-item">500+ Designer Models</div>
+            <div class="marquee-item">Established in 1999 &bull; Rajkot</div>
+            <div class="marquee-item">100% Pure Virgin Melamine</div>
+            <div class="marquee-item">BPA-Free Food Grade Polymers</div>
+            <div class="marquee-item">Commercial Hospitality Grade</div>
+            <div class="marquee-item">Pan-India Distribution</div>
+            <div class="marquee-item">Global Export Ready</div>
+            <div class="marquee-item">500+ Designer Models</div>
+        </div>
+    </div>
+
+    <!-- COMPARISON MATRIX: MELAMINE VS PLASTIC -->
+    <section class="comparison-section section-py" id="comparison">
+        <div class="container">
+            <div style="text-align: center; max-width: 680px; margin: 0 auto;" class="reveal-up">
+                <div class="eyebrow" style="justify-content: center;">Buyer's Comparison</div>
+                <h2 class="section-heading">Choosing Between <span>Melamine &amp; Plastic</span></h2>
+                <p class="lead-text">
+                    A quick comparison guide to help our trade partners, hotels, and retail buyers select the ideal material for their establishment.
+                </p>
+            </div>
+
+            <div class="comparison-card reveal-up">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Specification &amp; Feature</th>
+                            <th>RANI Melamine Tableware</th>
+                            <th>RANI Virgin Plastic Crockery</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="feature-title-cell">Material Base</td>
+                            <td>Thermoset Amino Melamine Resin</td>
+                            <td>100% Virgin Food-Grade Polypropylene</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-title-cell">Aesthetic Appearance</td>
+                            <td>Ceramic porcelain luster, fine gloss finish</td>
+                            <td>Smooth vibrant colors, matte &amp; textured</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-title-cell">Drop &amp; Impact Resistance</td>
+                            <td><span class="comparison-badge-check">&#10004; Chip &amp; Break Resistant</span></td>
+                            <td><span class="comparison-badge-check">&#10004; 100% Unbreakable</span></td>
+                        </tr>
+                        <tr>
+                            <td class="feature-title-cell">Temperature Stability</td>
+                            <td>-20&deg;C up to +120&deg;C (Hot food safe)</td>
+                            <td>-10&deg;C up to +95&deg;C (Everyday meals)</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-title-cell">Weight &amp; Hand Feel</td>
+                            <td>Substantial, hefty, fine-dining feel</td>
+                            <td>Ultralight, easy to stack &amp; carry</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-title-cell">Dishwasher Cleaning</td>
+                            <td>Commercial conveyor safe</td>
+                            <td>Top-rack residential &amp; light commercial</td>
+                        </tr>
+                        <tr>
+                            <td class="feature-title-cell">Best Suited For</td>
+                            <td>Banquets, Restaurants, Luxury Homes, Hotels</td>
+                            <td>Catering, Cafeterias, Daily Family, Outdoor</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US (SIX PILLARS) -->
+    <section class="why-section section-py" id="why">
+        <div class="container">
+            <div style="text-align: center; max-width: 680px; margin: 0 auto;" class="reveal-up">
+                <div class="eyebrow" style="justify-content: center;">Why Partner With Rani</div>
+                <h2 class="section-heading">Engineered For <span>Reliability</span></h2>
+                <p class="lead-text">
+                    Discover why hundreds of distributors, hoteliers, and retail partners across India and overseas trust Rani Melamine Mfg. Co.
+                </p>
+            </div>
+
+            <div class="why-pillars-grid">
+                <!-- Pillar 1 -->
+                <div class="pillar-card reveal-up">
+                    <div class="pillar-icon-box">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <h4>Superior Raw Materials</h4>
+                    <p>We strictly procure certified virgin food-grade polymers and raw melamine powders, ensuring zero recycled impurities and pure hygienic dining.</p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="pillar-card reveal-up">
+                    <div class="pillar-icon-box">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+                    </div>
+                    <h4>Modern In-House Tooling</h4>
+                    <p>Equipped with precision hydraulic presses and micro-pattern molds in our Rajkot factory, maintaining microscopic tolerances and consistency.</p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="pillar-card reveal-up">
+                    <div class="pillar-icon-box">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h4>100% Certified Food Safe</h4>
+                    <p>Non-reactive, stain-repellent, odor-resistant, and chemically inert under standard hot food temperatures for maximum consumer safety.</p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="pillar-card reveal-up">
+                    <div class="pillar-icon-box">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6"/><path d="m12 2 10 10H2Z"/></svg>
+                    </div>
+                    <h4>Extensive Catalog (500+)</h4>
+                    <p>From modern minimalist marble to traditional Indian festive motifs, our design department continuously launches trend-setting patterns.</p>
+                </div>
+
+                <!-- Pillar 5 -->
+                <div class="pillar-card reveal-up">
+                    <div class="pillar-icon-box">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h4>25+ Years of Industry Trust</h4>
+                    <p>Established in 1999 in Rajkot, Gujarat. Over two decades of uninterrupted manufacturing reliability, timely deliveries, and ethical trade.</p>
+                </div>
+
+                <!-- Pillar 6 -->
+                <div class="pillar-card reveal-up">
+                    <div class="pillar-icon-box">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <h4>Seamless Export Logistics</h4>
+                    <p>Well-connected via Gujarat ports (Mundra, Kandla) and pan-India logistics corridors for rapid container shipments and nationwide freight.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISION, MISSION & VALUES -->
+    <section class="purpose-section section-py" id="purpose">
+        <div class="container">
+            <div style="text-align: center; max-width: 680px; margin: 0 auto 50px;" class="reveal-up">
+                <div class="eyebrow" style="justify-content: center;">Our Guiding Light</div>
+                <h2 class="section-heading">Vision, Mission &amp; <span>Core Values</span></h2>
+            </div>
+
+            <div class="purpose-duo-grid">
+                <!-- Vision -->
+                <div class="purpose-card vision-box reveal-up">
+                    <span class="purpose-badge">Our Vision</span>
+                    <h3>The Benchmark in Crockery Manufacturing</h3>
+                    <p>
+                        To become a globally recognized and trusted name in the melamine and plastic crockery industry through unyielding quality manufacturing, continuous design innovation, and lasting customer relationships that endure generations.
+                    </p>
+                </div>
+
+                <!-- Mission -->
+                <div class="purpose-card mission-box reveal-up">
+                    <span class="purpose-badge">Our Mission</span>
+                    <h3>Everyday Utility Meets Aesthetic Style</h3>
+                    <p>
+                        To manufacture reliable, functional, and thoughtfully designed crockery products while continuously improving our manufacturing processes, minimizing environmental footprint, and delivering extraordinary value to our buyers.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Five Core Values -->
+            <div class="values-horizontal-bar reveal-up">
+                <div class="val-pill">
+                    <span class="val-pill-icon">&#129351;</span>
+                    <h5>Quality First</h5>
+                    <p>Consistent, rigorous quality checks in every cycle.</p>
+                </div>
+                <div class="val-pill">
+                    <span class="val-pill-icon">&#129309;</span>
+                    <h5>Integrity</h5>
+                    <p>Honest dealings, clear transparency, and ethical trade.</p>
+                </div>
+                <div class="val-pill">
+                    <span class="val-pill-icon">&#128161;</span>
+                    <h5>Innovation</h5>
+                    <p>Adopting new aesthetic motifs &amp; mold technology.</p>
+                </div>
+                <div class="val-pill">
+                    <span class="val-pill-icon">&#10084;&#65039;</span>
+                    <h5>Commitment</h5>
+                    <p>Relentless dedication toward customer delight.</p>
+                </div>
+                <div class="val-pill">
+                    <span class="val-pill-icon">&#128200;</span>
+                    <h5>Continuous Growth</h5>
+                    <p>Constant learning, refining, and industrial progress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPREHENSIVE CONTACT & DEALERSHIP HUB (FUTURE EXPANSION) -->
+    <section class="contact-hub-section section-py" id="contact">
+        <div class="container">
+            <div style="text-align: center; max-width: 680px; margin: 0 auto;" class="reveal-up">
+                <div class="eyebrow" style="justify-content: center;">Get in Touch</div>
+                <h2 class="section-heading">Connect With <span>Rani Melamine Mfg. Co.</span></h2>
+                <p class="lead-text">
+                    Whether you are an authorized wholesaler, hotelier, export agent, or retail chain, our Rajkot corporate office is ready to assist you.
+                </p>
+            </div>
+
+            <div class="contact-hub-grid">
+                <!-- Contact Information Column -->
+                <div class="contact-info-card reveal-up">
+                    <div>
+                        <div class="contact-info-header">
+                            <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981;"></span>
+                                <span style="font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.7);">Factory Headquarters</span>
+                            </div>
+                            <h3>Rani Melamine Mfg. Co.</h3>
+                            <p>Direct manufacturer of high-grade melamine and plastic crockery from the industrial heart of Gujarat.</p>
+                        </div>
+
+                        <ul class="contact-details-list">
+                            <li class="contact-detail-row">
+                                <div class="contact-icon-bubble">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                                <div class="contact-text-block">
+                                    <h5>Manufacturing Plant &amp; Works</h5>
+                                    <p>Mahavir Industrial Area, Survey No. 161/1, Plot No. 24/2,<br>Nr. Maxwell Gharghanti, Kotda Sangani Road,<br>Lothda, Dist: Rajkot 360020, Gujarat, India</p>
+                                </div>
+                            </li>
+
+                            <li class="contact-detail-row">
+                                <div class="contact-icon-bubble">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                </div>
+                                <div class="contact-text-block">
+                                    <h5>Official Electronic Mail</h5>
+                                    <p><a href="mailto:ranimelamine.co@gmail.com">ranimelamine.co@gmail.com</a></p>
+                                </div>
+                                
+                            </li>
+
+                            <li class="contact-detail-row">
+                                <div class="contact-icon-bubble">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </div>
+                                <div class="contact-text-block">
+                                    <h5>Working Hours</h5>
+                                    <p>Monday &ndash; Sunday: 9:00 AM &ndash; 8:00 PM IST<br>Wednesday: Closed (Manufacturing Shift Active)</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="contact-badge-rajkot">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E31E24" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        <span>Pan-India logistics dispatched daily with dedicated container loading dock.</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Form Column -->
+                <div class="inquiry-form-card reveal-up">
+                    <div class="inquiry-tabs-nav">
+                        <button class="inquiry-tab-btn active" type="button" onclick="selectInquiryType('Dealership / Wholesale', this)">Dealership &amp; Wholesale</button>
+                        <button class="inquiry-tab-btn" type="button" onclick="selectInquiryType('Export Inquiries', this)">Export Inquiries</button>
+                        <button class="inquiry-tab-btn" type="button" onclick="selectInquiryType('Hospitality & Hotels', this)">Hotels &amp; Banquets</button>
+                    </div>
+
+                    <form id="inquiryForm" onsubmit="handleInquirySubmit(event)">
+                        <input type="hidden" id="inquiryTypeInput" value="Dealership / Wholesale">
+
+                        <div class="form-row-2col">
+                            <div class="form-group">
+                                <label class="form-label" for="inqName">Your Full Name *</label>
+                                <input type="text" class="form-control" id="inqName" placeholder="e.g. Rajesh Patel" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="inqCompany">Company / Trade Firm</label>
+                                <input type="text" class="form-control" id="inqCompany" placeholder="e.g. Patel Crockery Mart">
+                            </div>
+                        </div>
+
+                        <div class="form-row-2col">
+                            <div class="form-group">
+                                <label class="form-label" for="inqEmail">Email Address *</label>
+                                <input type="email" class="form-control" id="inqEmail" placeholder="rajesh@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="inqPhone">Phone / WhatsApp *</label>
+                                <input type="tel" class="form-control" id="inqPhone" placeholder="+91 98765 43210" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row-2col">
+                            <div class="form-group">
+                                <label class="form-label" for="inqCity">City &amp; State / Country *</label>
+                                <input type="text" class="form-control" id="inqCity" placeholder="e.g. Mumbai, Maharashtra" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="inqInterest">Primary Interest *</label>
+                                <select class="form-control" id="inqInterest">
+                                    <option value="Melamine Dinnerware">Melamine Dinnerware Range</option>
+                                    <option value="Plastic Crockery Range">Plastic Crockery Range</option>
+                                    <option value="Both Melamine & Plastic">Complete Catalog (Both)</option>
+                                    <option value="Custom Mold / Branding">Custom Corporate Branding</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="inqMessage">Requirement Details</label>
+                            <textarea class="form-control" id="inqMessage" placeholder="Kindly mention your approximate requirement (number of cartons / sets, target delivery location, or dealership questions)..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit-inquiry">
+                            <span>Send Business Inquiry</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </form>
+
+                    <!-- Feedback Success Banner -->
+                    <div class="form-success-banner" id="formSuccessBanner">
+                        <div class="form-success-icon">&#10004;</div>
+                        <h4 style="font-size: 1.25rem; font-weight: 800; color: #065F46; margin-bottom: 6px;">Inquiry Transmitted Successfully!</h4>
+                        <p style="font-size: 0.92rem; color: #047857; margin-bottom: 16px;">
+                            Thank you for reaching out to Rani Melamine Mfg. Co. Our sales division will review your requirement and reply to your email/phone within 24 business hours.
+                        </p>
+                        <button class="btn-catalog-nav" onclick="resetInquiryForm()" style="margin: 0 auto;">Send Another Message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid-top">
+                <!-- Col 1: Brand -->
+                <div class="footer-brand-pane">
+                    <img src="LOGO.png" alt="Rani Logo Footer">
+                    <p>
+                        Rani Melamine Mfg. Co. &mdash; Rajkot, Gujarat. Elevating everyday dining since 1999 with premium melamine and virgin plastic dinnerware engineered for longevity, beauty, and food safety.
+                    </p>
+                    <div class="footer-social-links">
+                        <a href="#" class="social-circle-btn" aria-label="Facebook">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                        <a href="#" class="social-circle-btn" aria-label="Instagram">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+                        </a>
+                        <a href="https://wa.me/919999999999" target="_blank" class="social-circle-btn" aria-label="WhatsApp">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div class="footer-nav-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#hero">&rarr; Home Page</a></li>
+                        <li><a href="#about">&rarr; About Our Heritage</a></li>
+                        <li><a href="#showcase3d">&rarr; 3D Interactive View</a></li>
+                        <li><a href="#categories">&rarr; Product Categories</a></li>
+                        <li><a href="#gallery">&rarr; Full Gallery</a></li>
+                        <li><a href="#comparison">&rarr; Melamine vs Plastic</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Product Segments -->
+                <div class="footer-nav-col">
+                    <h4>Our Range</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#gallery">&rarr; Melamine Dinner Plates</a></li>
+                        <li><a href="#gallery">&rarr; Melamine Soup Bowls</a></li>
+                        <li><a href="#gallery">&rarr; Serving Platters &amp; Trays</a></li>
+                        <li><a href="#gallery">&rarr; Virgin Plastic Dishes</a></li>
+                        <li><a href="#gallery">&rarr; Ribbed Beverage Cups</a></li>
+                        <li><a href="#gallery">&rarr; Complete Dinner Sets</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Factory Plant Details -->
+                <div class="footer-nav-col">
+                    <h4>Factory Address</h4>
+                    <p style="font-size: 0.88rem; line-height: 1.7; color: rgba(255,255,255,0.6); margin-bottom: 14px;">
+                        Mahavir Industrial Area, Survey No. 161/1, Plot No. 24/2, Nr. Maxwell Gharghanti, Kotda Sangani Road, Lothda, Rajkot 360020, Gujarat, India.
+                    </p>
+                    <p style="font-size: 0.88rem; color: rgba(255,255,255,0.8);">
+                        <strong>Email:</strong> <a href="mailto:ranimelamine.co@gmail.com" style="color: #E31E24; text-decoration: none;">ranimelamine.co@gmail.com</a>
+                    </p>
+                    <p style="font-size: 0.88rem; color: rgba(255,255,255,0.8);">
+                        <strong>Phone:</strong> <a href="tel:9428276415" style="color: #E31E24; text-decoration: none;">9428276415</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <div>
+                    &copy; 1999 &ndash; 2026 Rani Melamine Mfg. Co. All Rights Reserved. Committed To Superior Quality.
+                </div>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Supply</a>
+                    <a href="#">Quality Certifications</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING ACTIONS (WHATSAPP + BACK TO TOP) -->
+    <div class="floating-action-bar">
+        <a href="mailto:ranimelamine.co@gmail.com" class="fab-btn fab-whatsapp" title="Quick Email Inquiry">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <button class="fab-btn fab-top" id="fabTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Back to top">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        </button>
+    </div>
+
+    <!-- QUICK VIEW MODAL (FUTURE EXPANSION) -->
+    <div class="modal-overlay" id="quickViewModal">
+        <div class="modal-window">
+            <button class="modal-close-btn" onclick="closeQuickView()" aria-label="Close">&times;</button>
+            <div class="modal-body">
+                <div class="qv-grid">
+                    <div class="qv-image-box">
+                        <img id="qvImg" src="" alt="Product Quick View">
+                    </div>
+                    <div>
+                        <span id="qvCategory" style="font-size: 0.75rem; font-weight: 700; color: #E31E24; text-transform: uppercase; letter-spacing: 1.5px;">Category</span>
+                        <h3 id="qvTitle" style="font-size: 1.6rem; font-weight: 800; color: #111315; margin: 6px 0 14px;">Product Name</h3>
+                        <p id="qvDesc" style="font-size: 0.92rem; color: #64748B; line-height: 1.7; margin-bottom: 20px;">Description goes here.</p>
+                        
+                        <div style="background: #F8F9FA; padding: 14px; border-radius: 8px; margin-bottom: 24px;">
+                            <div style="font-size: 0.8rem; margin-bottom: 6px;"><strong>Dimensions:</strong> <span id="qvDimensions">-</span></div>
+                            <div style="font-size: 0.8rem;"><strong>Material:</strong> <span id="qvMaterial">-</span></div>
+                        </div>
+
+                        <div style="display: flex; gap: 12px;">
+                            <button class="btn-primary-nav" style="flex-grow: 1; justify-content: center;" onclick="inquireFromQV()">
+                                Inquire For Bulk Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BROCHURE DOWNLOAD MODAL (FUTURE EXPANSION) -->
+    <div class="modal-overlay" id="brochureModal">
+        <div class="modal-window" style="max-width: 520px;">
+            <button class="modal-close-btn" onclick="closeBrochureModal()" aria-label="Close">&times;</button>
+            <div class="modal-body" style="text-align: center;">
+                <div style="width: 64px; height: 64px; background: #FFF1F1; color: #E31E24; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </div>
+                <h3 style="font-size: 1.6rem; font-weight: 800; color: #111315; margin-bottom: 8px;">Rani Tableware Catalog</h3>
+                <p style="font-size: 0.92rem; color: #64748B; line-height: 1.6; margin-bottom: 24px;">
+                    Receive our full 2024&ndash;2026 digital product catalog containing high-resolution photography, dimensional specs, and wholesale carton packing units.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;">
+                    <a href="#hero" onclick="closeBrochureModal()" class="btn-hero-primary" style="width: 100%; justify-content: center; text-decoration: none; padding: 16px 20px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Download Melamine Brochure (PDF)</span>
+                    </a>
+                    <a href="#hero" onclick="closeBrochureModal()" class="btn-hero-primary" style="width: 100%; justify-content: center; text-decoration: none; padding: 16px 20px; background: var(--rani-blue); box-shadow: 0 8px 30px rgba(35, 136, 217, 0.4);" onmouseover="this.style.background='#1C76BE'" onmouseout="this.style.background='var(--rani-blue)'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Download Plastic Brochure (PDF)</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT STORY MODAL (FUTURE EXPANSION) -->
+    <div class="modal-overlay" id="aboutModal">
+        <div class="modal-window" style="max-width: 760px;">
+            <button class="modal-close-btn" onclick="closeAboutModal()" aria-label="Close">&times;</button>
+            <div class="modal-body">
+                <div class="eyebrow">Company Background</div>
+                <h3 style="font-size: 1.8rem; font-weight: 800; color: #111315; margin-bottom: 16px;">A Legacy of Quality Since 1999</h3>
+                <div style="font-size: 0.96rem; color: #475569; line-height: 1.8; display: flex; flex-direction: column; gap: 14px;">
+                    <p>
+                        Established in 1999, <strong>Rani Melamine Mfg. Co.</strong> is a Rajkot-based manufacturer of melamine and plastic tableware and crockery, proudly serving customers across all states of India and extending our reach to international export markets.
+                    </p>
+                    <p>
+                        With extensive experience in the crockery manufacturing industry, we specialize in a diverse range of products, including plates, soup bowls, multi-purpose trays, serving dishes, spoons, and other tableware essentials.
+                    </p>
+                    <p>
+                        Our approach combines deep manufacturing engineering, functional product designs, and an uncompromising commitment to raw material quality. We continuously strive to understand evolving market trends and customer expectations while developing products that bring convenience, dignity, and value to everyday dining.
+                    </p>
+                    <div style="background: #FAF7F2; padding: 20px; border-radius: 8px; border-left: 4px solid #E31E24;">
+                        <strong style="color: #111315;">Manufacturing Base:</strong> Mahavir Industrial Area, Survey No. 161/1, Plot No. 24/2, Nr. Maxwell Gharghanti, Kotda Sangani Road, Lothda, Dist: Rajkot 360020, Gujarat, India.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT LOGIC ===== -->
+    <script>
+    (function() {
+        'use strict';
+
+        // 1. PRELOADER
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var preloader = document.getElementById('preloader');
+                if (preloader) preloader.classList.add('fade-out');
+            }, 800);
+        });
+
+        // 2. CURSOR GLOW
+        var cursorGlow = document.getElementById('cursorGlow');
+        if (cursorGlow && window.matchMedia('(hover: hover)').matches) {
+            document.addEventListener('mousemove', function(e) {
+                cursorGlow.style.left = e.clientX + 'px';
+                cursorGlow.style.top = e.clientY + 'px';
+            });
+        }
+
+        // 3. NAVBAR STICKY SCROLL
+        var navbar = document.getElementById('navbar');
+        var fabTop = document.getElementById('fabTop');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.pageYOffset > 400) {
+                fabTop.classList.add('visible');
+            } else {
+                fabTop.classList.remove('visible');
+            }
+        });
+
+        // 4. MOBILE HAMBURGER MENU
+        var hamburgerBtn = document.getElementById('hamburgerBtn');
+        var navMenu = document.getElementById('navMenu');
+        if (hamburgerBtn && navMenu) {
+            hamburgerBtn.addEventListener('click', function() {
+                hamburgerBtn.classList.toggle('active');
+                navMenu.classList.toggle('open');
+            });
+            var navLinks = navMenu.querySelectorAll('a');
+            navLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    hamburgerBtn.classList.remove('active');
+                    navMenu.classList.remove('open');
+                });
+            });
+        }
+
+        // 5. HERO SLIDER LOGIC
+        var slides = document.querySelectorAll('.hero-slide');
+        var indicators = document.querySelectorAll('.hero-indicator-dot');
+        var currentSlide = 0;
+        var slideTimer = null;
+
+        function showSlide(idx) {
+            slides.forEach(function(s, i) {
+                s.classList.remove('active');
+                if (indicators[i]) indicators[i].classList.remove('active');
+            });
+            currentSlide = (idx + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            if (indicators[currentSlide]) indicators[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+
+        function startSlideTimer() {
+            stopSlideTimer();
+            slideTimer = setInterval(nextSlide, 6000);
+        }
+        function stopSlideTimer() {
+            if (slideTimer) clearInterval(slideTimer);
+        }
+
+        var heroPrev = document.getElementById('heroPrev');
+        var heroNext = document.getElementById('heroNext');
+        if (heroPrev) heroPrev.addEventListener('click', function() { prevSlide(); startSlideTimer(); });
+        if (heroNext) heroNext.addEventListener('click', function() { nextSlide(); startSlideTimer(); });
+
+        indicators.forEach(function(dot, i) {
+            dot.addEventListener('click', function() {
+                showSlide(i);
+                startSlideTimer();
+            });
+        });
+
+        var heroSection = document.getElementById('hero');
+        if (heroSection) {
+            heroSection.addEventListener('mouseenter', stopSlideTimer);
+            heroSection.addEventListener('mouseleave', startSlideTimer);
+        }
+        startSlideTimer();
+
+        // 6. METRIC COUNTERS
+        var countUps = document.querySelectorAll('.count-up');
+        var metricsTriggered = false;
+        function checkMetrics() {
+            if (metricsTriggered) return;
+            var bar = document.querySelector('.metrics-bar');
+            if (!bar) return;
+            var rect = bar.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 50) {
+                countUps.forEach(function(el) {
+                    var target = parseInt(el.getAttribute('data-target'), 10);
+                    var count = 0;
+                    var step = target / 40;
+                    var timer = setInterval(function() {
+                        count += step;
+                        if (count >= target) {
+                            el.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            el.textContent = Math.floor(count);
+                        }
+                    }, 35);
+                });
+                metricsTriggered = true;
+            }
+        }
+        window.addEventListener('scroll', checkMetrics);
+        checkMetrics();
+
+        // 7. INTERACTIVE 3D PLATE EXPERIENCE
+        var stage3D = document.getElementById('stage3D');
+        var plate3D = document.getElementById('plate3D');
+        var plateShadow = document.getElementById('plateShadow');
+        var isDragging = false;
+        var startX, startY;
+        var currentRotX = 22;
+        var currentRotY = -15;
+
+        function updatePlateTransform(rx, ry) {
+            if (!plate3D) return;
+            plate3D.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+            if (plateShadow) {
+                var shadowX = ry * 1.5;
+                var shadowScale = 1 - Math.abs(rx) / 90 * 0.3;
+                plateShadow.style.transform = 'rotateX(70deg) translateX(' + shadowX + 'px) scale(' + shadowScale + ')';
+            }
+        }
+        updatePlateTransform(currentRotX, currentRotY);
+
+        if (stage3D && plate3D) {
+            // Mouse parallax tilt
+            stage3D.addEventListener('mousemove', function(e) {
+                if (isDragging) return;
+                var rect = stage3D.getBoundingClientRect();
+                var cx = rect.left + rect.width / 2;
+                var cy = rect.top + rect.height / 2;
+                var dx = (e.clientX - cx) / (rect.width / 2);
+                var dy = (e.clientY - cy) / (rect.height / 2);
+                var rx = 22 - (dy * 25);
+                var ry = -15 + (dx * 35);
+                updatePlateTransform(rx, ry);
+            });
+
+            stage3D.addEventListener('mouseleave', function() {
+                if (!isDragging) updatePlateTransform(22, -15);
+            });
+
+            // Drag to rotate
+            plate3D.addEventListener('mousedown', function(e) {
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                e.preventDefault();
+            });
+
+            window.addEventListener('mousemove', function(e) {
+                if (!isDragging) return;
+                var dx = e.clientX - startX;
+                var dy = e.clientY - startY;
+                currentRotY += dx * 0.4;
+                currentRotX -= dy * 0.4;
+                startX = e.clientX;
+                startY = e.clientY;
+                updatePlateTransform(currentRotX, currentRotY);
+            });
+
+            window.addEventListener('mouseup', function() {
+                isDragging = false;
+            });
+        }
+
+        window.reset3DPlate = function() {
+            currentRotX = 22;
+            currentRotY = -15;
+            updatePlateTransform(22, -15);
+        };
+
+        // 3D Plate Selector Thumbnails
+        var selectorThumbs = document.querySelectorAll('.selector-thumb');
+        var current3DPlateImg = document.getElementById('current3DPlateImg');
+        var specTitle = document.getElementById('specTitle');
+        var specCategory = document.getElementById('specCategory');
+        var specDiameter = document.getElementById('specDiameter');
+        var specWeight = document.getElementById('specWeight');
+
+        selectorThumbs.forEach(function(thumb) {
+            thumb.addEventListener('click', function() {
+                selectorThumbs.forEach(function(t) { t.classList.remove('active'); });
+                thumb.classList.add('active');
+
+                var imgPath = thumb.getAttribute('data-img');
+                var title = thumb.getAttribute('data-title');
+                var cat = thumb.getAttribute('data-cat');
+                var dia = thumb.getAttribute('data-dia');
+                var weight = thumb.getAttribute('data-weight');
+
+                if (current3DPlateImg) {
+                    current3DPlateImg.style.opacity = '0';
+                    setTimeout(function() {
+                        current3DPlateImg.src = imgPath;
+                        current3DPlateImg.style.opacity = '1';
+                    }, 200);
+                }
+
+                if (specTitle) specTitle.textContent = title;
+                if (specCategory) specCategory.textContent = cat;
+                if (specDiameter) specDiameter.textContent = dia;
+                if (specWeight) specWeight.textContent = weight;
+            });
+        });
+
+        // 8. GALLERY FILTER TABS
+        var filterBtns = document.querySelectorAll('.filter-btn');
+        var productTiles = document.querySelectorAll('.product-tile');
+
+        function applyGalleryFilter(filterVal) {
+            filterBtns.forEach(function(btn) {
+                if (btn.getAttribute('data-filter') === filterVal) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            productTiles.forEach(function(tile) {
+                var category = tile.getAttribute('data-category');
+                var type = tile.getAttribute('data-type');
+                if (filterVal === 'all' || category === filterVal || type === filterVal) {
+                    tile.style.display = 'flex';
+                } else {
+                    tile.style.display = 'none';
+                }
+            });
+        }
+
+        filterBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var filterVal = btn.getAttribute('data-filter');
+                applyGalleryFilter(filterVal);
+            });
+        });
+
+        window.filterGalleryBy = function(cat) {
+            applyGalleryFilter(cat);
+        };
+
+        // 9. QUICK VIEW MODAL
+        var quickViewModal = document.getElementById('quickViewModal');
+        var qvImg = document.getElementById('qvImg');
+        var qvTitle = document.getElementById('qvTitle');
+        var qvCategory = document.getElementById('qvCategory');
+        var qvDimensions = document.getElementById('qvDimensions');
+        var qvMaterial = document.getElementById('qvMaterial');
+        var qvDesc = document.getElementById('qvDesc');
+
+        window.openQuickView = function(img, title, cat, dim, mat, desc) {
+            if (!quickViewModal) return;
+            qvImg.src = img;
+            qvTitle.textContent = title;
+            qvCategory.textContent = cat;
+            qvDimensions.textContent = dim;
+            qvMaterial.textContent = mat;
+            qvDesc.textContent = desc;
+            quickViewModal.classList.add('active');
+        };
+        window.closeQuickView = function() {
+            if (quickViewModal) quickViewModal.classList.remove('active');
+        };
+
+        window.inquireFromQV = function() {
+            var title = qvTitle.textContent;
+            closeQuickView();
+            prefillProduct(title);
+        };
+
+        // 10. BROCHURE & ABOUT MODALS
+        var brochureModal = document.getElementById('brochureModal');
+        var aboutModal = document.getElementById('aboutModal');
+
+        window.openBrochureModal = function() {
+            window.location.href = '#hero';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        window.closeBrochureModal = function() {
+            if (brochureModal) brochureModal.classList.remove('active');
+        };
+
+        window.openAboutModal = function() {
+            if (aboutModal) aboutModal.classList.add('active');
+        };
+        window.closeAboutModal = function() {
+            if (aboutModal) aboutModal.classList.remove('active');
+        };
+
+        // Close on background click
+        [quickViewModal, brochureModal, aboutModal].forEach(function(modal) {
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                    }
+                });
+            }
+        });
+
+        // 11. INQUIRY FORM INTERACTIONS
+        window.selectInquiryType = function(type, btn) {
+            var tabs = document.querySelectorAll('.inquiry-tab-btn');
+            tabs.forEach(function(t) { t.classList.remove('active'); });
+            btn.classList.add('active');
+            var input = document.getElementById('inquiryTypeInput');
+            if (input) input.value = type;
+        };
+
+        window.prefillProduct = function(productName) {
+            var msg = document.getElementById('inqMessage');
+            if (msg) {
+                msg.value = 'Hello, I am interested in placing an inquiry for: ' + productName + '. Kindly provide wholesale pricing and carton packing specifications.';
+            }
+            var contactSection = document.getElementById('contact');
+            if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.inquireFromProduct = function(pName) {
+            prefillProduct(pName);
+        };
+
+        window.handleInquirySubmit = function(e) {
+            e.preventDefault();
+            var form = document.getElementById('inquiryForm');
+            var banner = document.getElementById('formSuccessBanner');
+            if (form && banner) {
+                form.style.display = 'none';
+                banner.classList.add('active');
+            }
+        };
+
+        window.resetInquiryForm = function() {
+            var form = document.getElementById('inquiryForm');
+            var banner = document.getElementById('formSuccessBanner');
+            if (form && banner) {
+                form.reset();
+                form.style.display = 'block';
+                banner.classList.remove('active');
+            }
+        };
+
+        window.handleBrochureDownload = function(e) {
+            e.preventDefault();
+            alert('Thank you! The complete Rani Tableware Catalog 2024-26 (PDF) download has initiated.');
+            closeBrochureModal();
+        };
+
+        // 12. SCROLL REVEAL ANIMATIONS
+        function revealElements() {
+            var reveals = document.querySelectorAll('.reveal-up');
+            var windowH = window.innerHeight;
+            reveals.forEach(function(el) {
+                var top = el.getBoundingClientRect().top;
+                if (top < windowH - 60) {
+                    el.classList.add('revealed');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealElements);
+        revealElements();
+
+    })();
+    </script>
+</body>
+</html>
